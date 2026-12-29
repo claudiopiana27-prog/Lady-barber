@@ -1,0 +1,31 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: barberia
+      MYSQL_USER: barberia
+      MYSQL_PASSWORD: ${MYSQLPASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQLPASSWORD}
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u barberia -p$$MYSQL_PASSWORD"]
+      interval: 3s
+      retries: 40
+    restart: unless-stopped
+  web:
+    build: .
+    ports: ["0.0.0.0:8080:8080"]
+    environment:
+      MYSQLHOST: db
+      MYSQLPORT: 3306
+      MYSQLDATABASE: barberia
+      MYSQLUSER: barberia
+      MYSQLPASSWORD: ${MYSQLPASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      APP_TIMEZONE: America/Argentina/Buenos_Aires
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+volumes:
+  dbdata:
