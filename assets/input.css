@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@source "../public";
+@source "../src";
+
+@theme {
+  /* Colores del logo de ANTO.BARBER */
+  --color-stone-50: #f7f4ec;
+  --color-stone-100: #edebe4;
+  --color-stone-200: #dcdde0;
+  --color-stone-300: #c3c9d2;
+  --color-stone-400: #98a3b3;
+  --color-stone-500: #6f7d92;
+  --color-stone-700: #2d3b52;
+  --color-stone-800: #1f2b3f;
+  --color-stone-900: #131c2c;
+  --color-stone-950: #0b111c;
+  --color-amber-200: #f6eedb;
+  --color-amber-300: #efe2c4;
+  --color-amber-400: #e3d0a8;
+  --color-amber-950: #2e2a1f;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+@layer components {
+  .btn { @apply inline-flex cursor-pointer items-center justify-center rounded-lg bg-amber-400 px-5 py-2.5 font-semibold text-stone-950 transition hover:bg-amber-300; }
+  .btn-sec { @apply inline-flex cursor-pointer items-center justify-center rounded-lg border border-stone-700 px-3 py-1.5 text-sm text-stone-200 transition hover:border-amber-400 hover:text-amber-300; }
+  .card { @apply rounded-2xl border border-stone-800 bg-stone-900 p-6; }
+  .input { @apply mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2.5 text-stone-100 outline-none focus:border-amber-400; }
+  .label { @apply block text-sm font-medium text-stone-300; }
+  .title { @apply font-display text-3xl font-bold text-stone-50 sm:text-4xl; }
+}
